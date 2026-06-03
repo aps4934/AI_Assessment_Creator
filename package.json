@@ -1,0 +1,20 @@
+{
+  "name": "vedaai-assessment-creator",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @vedaai/api\" \"npm run dev --workspace @vedaai/web\"",
+    "dev:api": "npm run dev --workspace @vedaai/api",
+    "dev:web": "npm run dev --workspace @vedaai/web",
+    "build": "npm run build --workspace @vedaai/shared && npm run build --workspace @vedaai/api && npm run build --workspace @vedaai/web",
+    "start": "npm run start --workspace @vedaai/api",
+    "lint": "npm run lint --workspace @vedaai/api && npm run lint --workspace @vedaai/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
